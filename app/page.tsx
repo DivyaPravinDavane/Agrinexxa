@@ -75,6 +75,7 @@ const howItWorks = [
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [dbCategories, setDbCategories] = useState<{ id: string; name: string; slug: string }[]>([]);
   const [addedId, setAddedId] = useState<string | null>(null);
   const [agentModalOpen, setAgentModalOpen] = useState(false);
   const [calcOrderVal, setCalcOrderVal] = useState(10000);
@@ -84,7 +85,10 @@ export default function HomePage() {
   useEffect(() => {
     fetch("/api/products")
       .then((r) => r.json())
-      .then((d) => setProducts((d.products || []).slice(0, 6)))
+      .then((d) => {
+        setProducts((d.products || []).slice(0, 9));
+        setDbCategories(d.categories || []);
+      })
       .catch(() => {});
   }, []);
 
@@ -202,8 +206,18 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {categoryCards.map((cat, i) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {(dbCategories.length > 0
+              ? dbCategories.map((c) => ({
+                  name: c.name,
+                  slug: c.slug,
+                  icon: c.name.toLowerCase().includes("bio") ? Leaf : Shield,
+                  color: c.name.toLowerCase().includes("bio")
+                    ? "text-agri-600 bg-agri-50"
+                    : "text-teal-600 bg-teal-50",
+                }))
+              : categoryCards
+            ).map((cat, i) => (
               <motion.div
                 key={cat.slug}
                 initial={{ opacity: 0, y: 12 }}
@@ -261,6 +275,9 @@ export default function HomePage() {
                     <img
                       src={p.images?.[0] || "/images/organic-fertilizer.svg"}
                       alt={p.name}
+                      onError={(e) => {
+                        e.currentTarget.src = "/images/organic-fertilizer.svg";
+                      }}
                       className="h-full w-full object-contain p-4 transition duration-300 group-hover:scale-105"
                     />
                     {discount > 0 && (

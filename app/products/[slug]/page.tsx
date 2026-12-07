@@ -138,6 +138,9 @@ export default function ProductDetailPage() {
               <img
                 src={product.images?.[0] || "/images/organic-fertilizer.svg"}
                 alt={product.name}
+                onError={(e) => {
+                  e.currentTarget.src = "/images/organic-fertilizer.svg";
+                }}
                 className="max-h-full max-w-full object-contain"
               />
             </div>

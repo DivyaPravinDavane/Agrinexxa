@@ -30,7 +30,10 @@ export async function GET(req: NextRequest) {
       include: { category: true },
       orderBy,
     }),
-    prisma.category.findMany({ orderBy: { name: "asc" } }),
+    prisma.category.findMany({
+      where: { products: { some: { status: "ACTIVE" } } },
+      orderBy: { name: "asc" },
+    }),
   ]);
 
   return NextResponse.json({

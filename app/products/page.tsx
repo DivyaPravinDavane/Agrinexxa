@@ -160,6 +160,9 @@ function ProductsContent() {
                   <img
                     src={p.images?.[0] || "/images/organic-fertilizer.svg"}
                     alt={p.name}
+                    onError={(e) => {
+                      e.currentTarget.src = "/images/organic-fertilizer.svg";
+                    }}
                     className="h-full w-full object-contain p-4 transition group-hover:scale-105"
                   />
                   {discount > 0 && (
