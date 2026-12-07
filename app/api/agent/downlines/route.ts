@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { getDownlineList, getDownlineStatsByLevel, getDownlineTree } from "@/lib/services/referral";

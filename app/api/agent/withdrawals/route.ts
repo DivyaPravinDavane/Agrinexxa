@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
@@ -74,13 +76,13 @@ export async function POST(req: NextRequest) {
 
     if (amount < config.minWithdrawal) {
       return NextResponse.json(
-        { error: { code: "BELOW_MIN", message: `Minimum withdrawal amount is ₹${config.minWithdrawal}.` } },
+        { error: { code: "BELOW_MIN", message: `Minimum withdrawal amount is â‚¹${config.minWithdrawal}.` } },
         { status: 400 }
       );
     }
     if (amount > config.maxWithdrawal) {
       return NextResponse.json(
-        { error: { code: "ABOVE_MAX", message: `Maximum withdrawal per request is ₹${config.maxWithdrawal}.` } },
+        { error: { code: "ABOVE_MAX", message: `Maximum withdrawal per request is â‚¹${config.maxWithdrawal}.` } },
         { status: 400 }
       );
     }
