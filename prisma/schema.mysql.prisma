@@ -1,0 +1,242 @@
+// Agri Nexxa Prisma Schema â€” MySQL / MariaDB (Hostinger / phpMyAdmin)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String   @id @default(cuid()) @db.VarChar(64)
+  name             String
+  mobile           String   @unique
+  email            String?  @unique
+  passwordHash     String
+  role             String   @default("CUSTOMER") // CUSTOMER | AGENT | ADMIN | SUPER_ADMIN
+  status           String   @default("ACTIVE")   // ACTIVE | SUSPENDED | DELETED
+  referrerId       String?  @db.VarChar(64)
+  referrer         User?    @relation("UserReferrer", fields: [referrerId], references: [id])
+  referredUsers    User[]   @relation("UserReferrer")
+  addressLine      String?
+  city             String?
+  state            String?
+  pincode          String?
+  walletAddress    String?
+  mobileVerifiedAt DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  agent                   Agent?
+  orders                  Order[]
+  sourceCommissions       CommissionTransaction[] @relation("CommissionSource")
+  notifications           Notification[]
+  auditLogs               AuditLog[]
+  ancestorClosures        AgentClosure[]          @relation("ClosureAncestor")
+  descendantClosures      AgentClosure[]          @relation("ClosureDescendant")
+}
+
+model Agent {
+  id             String   @id @default(cuid()) @db.VarChar(64)
+  userId         String   @unique @db.VarChar(64)
+  user           User     @relation(fields: [userId], references: [id])
+  referralCode   String   @unique
+  status         String   @default("ACTIVE") // ACTIVE | SUSPENDED
+  payoutUpi      String?
+  payoutBankJson String?  @db.Text
+  web3Wallet     String?
+  joinedAt       DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  clicks         ReferralClick[]
+  commissions    CommissionTransaction[] @relation("CommissionBeneficiary")
+  ledgerEntries  WalletLedger[]
+  withdrawals    Withdrawal[]
+}
+
+model AgentClosure {
+  ancestorId   String @db.VarChar(64)
+  descendantId String @db.VarChar(64)
+  depth        Int    // 0 = self, 1..10 = levels down
+
+  ancestor     User   @relation("ClosureAncestor", fields: [ancestorId], references: [id])
+  descendant   User   @relation("ClosureDescendant", fields: [descendantId], references: [id])
+
+  @@id([ancestorId, descendantId])
+  @@index([descendantId, depth])
+  @@index([ancestorId, depth])
+}
+
+model ReferralClick {
+  id        String   @id @default(cuid()) @db.VarChar(64)
+  agentId   String   @db.VarChar(64)
+  agent     Agent    @relation(fields: [agentId], references: [id])
+  productId String?  @db.VarChar(64)
+  ipHash    String?
+  userAgent String?
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id        String    @id @default(cuid()) @db.VarChar(64)
+  name      String
+  slug      String    @unique
+  icon      String    @default("sprout")
+  createdAt DateTime  @default(now())
+  products  Product[]
+}
+
+model Product {
+  id                     String      @id @default(cuid()) @db.VarChar(64)
+  name                   String
+  slug                   String      @unique
+  categoryId             String      @db.VarChar(64)
+  category               Category    @relation(fields: [categoryId], references: [id])
+  price                  Float
+  mrp                    Float
+  stock                  Int         @default(100)
+  rating                 Float       @default(4.6)
+  reviewCount            Int         @default(120)
+  description            String      @db.Text
+  highlightsJson         String      @db.Text
+  imagesJson             String      @db.Text
+  commissionOverrideJson String?     @db.Text
+  status                 String      @default("ACTIVE")
+  featured               Boolean     @default(false)
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+
+  orderItems             OrderItem[]
+}
+
+model Order {
+  id                 String   @id @default(cuid()) @db.VarChar(64)
+  orderNo            String   @unique
+  userId             String   @db.VarChar(64)
+  user               User     @relation(fields: [userId], references: [id])
+  status             String   @default("PLACED")
+  subtotal           Float
+  tax                Float    @default(0)
+  shipping           Float    @default(0)
+  discount           Float    @default(0)
+  total              Float
+  commissionableAmt  Float
+  paymentMethod      String   @default("COD")
+  paymentStatus      String   @default("PENDING")
+  web3TxHash         String?
+  addressJson        String   @db.Text
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  items              OrderItem[]
+  commissions        CommissionTransaction[]
+}
+
+model OrderItem {
+  id                String  @id @default(cuid()) @db.VarChar(64)
+  orderId           String  @db.VarChar(64)
+  order             Order   @relation(fields: [orderId], references: [id])
+  productId         String  @db.VarChar(64)
+  product           Product @relation(fields: [productId], references: [id])
+  qty               Int
+  price             Float
+  commissionableAmt Float
+}
+
+model CommissionSetting {
+  id            String   @id @default(cuid()) @db.VarChar(64)
+  type          String   @db.VarChar(32) // ORDER | REGISTRATION
+  level         Int      // 1..10
+  enabled       Boolean  @default(true)
+  valueType     String   @default("PERCENT") // PERCENT | FIXED
+  value         Float
+  version       Int      @default(1)
+  effectiveFrom DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([type, level])
+}
+
+model CommissionTransaction {
+  id                 String   @id @default(cuid()) @db.VarChar(64)
+  type               String   @db.VarChar(32) // ORDER | REGISTRATION
+  beneficiaryAgentId String   @db.VarChar(64)
+  beneficiaryAgent   Agent    @relation("CommissionBeneficiary", fields: [beneficiaryAgentId], references: [id])
+  sourceUserId       String   @db.VarChar(64)
+  sourceUser         User     @relation("CommissionSource", fields: [sourceUserId], references: [id])
+  orderId            String?  @db.VarChar(64)
+  order              Order?   @relation(fields: [orderId], references: [id])
+  level              Int
+  baseAmount         Float
+  rateSnapshot       String
+  amount             Float
+  status             String   @default("APPROVED")
+  reversalOfId       String?  @db.VarChar(64)
+  web3ProofHash      String?
+  createdAt          DateTime @default(now())
+
+  @@unique([type, orderId, sourceUserId, beneficiaryAgentId, level, reversalOfId])
+}
+
+model WalletLedger {
+  id           String   @id @default(cuid()) @db.VarChar(64)
+  agentId      String   @db.VarChar(64)
+  agent        Agent    @relation(fields: [agentId], references: [id])
+  entryType    String
+  amount       Float
+  balanceAfter Float
+  refType      String?
+  refId        String?  @db.VarChar(64)
+  note         String?  @db.Text
+  createdAt    DateTime @default(now())
+}
+
+model Withdrawal {
+  id                 String    @id @default(cuid()) @db.VarChar(64)
+  agentId            String    @db.VarChar(64)
+  agent              Agent     @relation(fields: [agentId], references: [id])
+  amount             Float
+  fee                Float     @default(0)
+  netAmount          Float
+  method             String    @default("UPI")
+  status             String    @default("PENDING")
+  payoutSnapshotJson String    @db.Text
+  txnReference       String?
+  adminId            String?   @db.VarChar(64)
+  remarks            String?   @db.Text
+  requestedAt        DateTime  @default(now())
+  processedAt        DateTime?
+}
+
+model Notification {
+  id        String    @id @default(cuid()) @db.VarChar(64)
+  userId    String    @db.VarChar(64)
+  user      User      @relation(fields: [userId], references: [id])
+  channel   String    @default("IN_APP")
+  title     String
+  body      String    @db.Text
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid()) @db.VarChar(64)
+  actorId    String   @db.VarChar(64)
+  actor      User     @relation(fields: [actorId], references: [id])
+  action     String
+  entityType String
+  entityId   String   @db.VarChar(64)
+  beforeJson String?  @db.Text
+  afterJson  String?  @db.Text
+  ip         String?
+  createdAt  DateTime @default(now())
+}
+
+model SiteSetting {
+  key       String   @id @db.VarChar(64)
+  valueJson String   @db.Text
+  updatedAt DateTime @updatedAt
+}
+

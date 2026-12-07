@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="hbg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAF5EC"/>
+      <stop offset="60%" stop-color="#DDF0E1"/>
+      <stop offset="100%" stop-color="#C8E4CE"/>
+    </linearGradient>
+    <linearGradient id="mound" x1="250" y1="360" x2="760" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B4A31"/>
+      <stop offset="100%" stop-color="#3E2716"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="620" cy="110" r="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEFCE8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FEFCE8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#hbg)"/>
+  <circle cx="620" cy="110" r="180" fill="url(#sun)"/>
+  <!-- Subtle background botanical shapes -->
+  <circle cx="140" cy="90" r="110" fill="#FFFFFF" opacity="0.35"/>
+  <circle cx="710" cy="240" r="130" fill="#FFFFFF" opacity="0.25"/>
+  <!-- Rich Soil Mound -->
+  <path d="M260 500 C330 390 480 355 610 385 C710 408 770 450 800 500 Z" fill="url(#mound)"/>
+  <path d="M350 500 C420 420 530 395 650 425 C715 442 765 470 800 500 Z" fill="#4D331E" opacity="0.6"/>
+  <!-- Vibrant Young Sprout -->
+  <path d="M555 390 C552 325 554 250 562 180" stroke="#1E6B3E" stroke-width="11" stroke-linecap="round"/>
+  <!-- Left main leaf -->
+  <path d="M556 235 C480 218 422 152 465 112 C514 82 560 158 556 235 Z" fill="#398B5A"/>
+  <path d="M552 228 C515 190 488 156 468 122" stroke="#1B5E36" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+  <!-- Right main leaf -->
+  <path d="M560 210 C635 190 692 128 650 92 C602 64 558 140 560 210 Z" fill="#247245"/>
+  <path d="M564 202 C598 164 624 134 646 102" stroke="#0F3D22" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+  <!-- Lower tender leaves -->
+  <path d="M554 298 C498 288 464 252 486 232 C512 218 546 262 554 298 Z" fill="#63AA7F"/>
+  <path d="M558 285 C612 276 648 242 624 222 C598 208 566 250 558 285 Z" fill="#398B5A"/>
+  <!-- Floating light particles -->
+  <circle cx="430" cy="180" r="5" fill="#FFFFFF" opacity="0.7"/>
+  <circle cx="670" cy="180" r="4" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="515" cy="95" r="3.5" fill="#FEF08A" opacity="0.8"/>
+</svg>

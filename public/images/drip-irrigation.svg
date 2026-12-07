@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDF7F6"/>
+      <stop offset="100%" stop-color="#D2E9E4"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="32" fill="url(#bg5)"/>
+  <!-- Coiled Drip Tubing -->
+  <circle cx="300" cy="295" r="145" stroke="#1E293B" stroke-width="26"/>
+  <circle cx="300" cy="295" r="115" stroke="#334155" stroke-width="20"/>
+  <circle cx="300" cy="295" r="88" stroke="#1E293B" stroke-width="16"/>
+  <!-- Water Droplet Emblem -->
+  <circle cx="300" cy="295" r="56" fill="#FFFFFF"/>
+  <path d="M300 255 C300 255 330 290 330 308 C330 325 316 338 300 338 C284 338 270 325 270 308 C270 290 300 255 300 255 Z" fill="#0EA5E9"/>
+  <rect x="175" y="465" width="250" height="44" rx="22" fill="#144D2B"/>
+  <text x="300" y="492" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">DRIP IRRIGATION KIT</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5FAF3"/>
+      <stop offset="100%" stop-color="#DCEEE0"/>
+    </linearGradient>
+    <linearGradient id="pack" x1="170" y1="120" x2="430" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A7A4B"/>
+      <stop offset="100%" stop-color="#144D2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="32" fill="url(#bg2)"/>
+  <ellipse cx="300" cy="495" rx="200" ry="34" fill="#BBD9C4" opacity="0.5"/>
+  <!-- Seed Packet -->
+  <rect x="185" y="105" width="230" height="335" rx="22" fill="url(#pack)" stroke="#0F3D22" stroke-width="3"/>
+  <rect x="208" y="130" width="184" height="285" rx="14" fill="#F8FCF9"/>
+  <circle cx="300" cy="215" r="46" fill="#E1EFE6"/>
+  <!-- Golden Seeds Icon -->
+  <ellipse cx="285" cy="215" rx="10" ry="18" transform="rotate(-24 285 215)" fill="#D99B26"/>
+  <ellipse cx="315" cy="215" rx="10" ry="18" transform="rotate(24 315 215)" fill="#EAB308"/>
+  <ellipse cx="300" cy="202" rx="9" ry="17" fill="#CA8A04"/>
+  <text x="300" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#144D2B">HYBRID</text>
+  <text x="300" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#247245">F1 SEEDS</text>
+  <rect x="234" y="352" width="132" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="300" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#92400E">95% GERMINATION</text>
+  <!-- Spilled Golden Seeds -->
+  <g fill="#D99B26">
+    <ellipse cx="220" cy="472" rx="12" ry="7" transform="rotate(-15 220 472)"/>
+    <ellipse cx="255" cy="486" rx="13" ry="7" transform="rotate(20 255 486)" fill="#EAB308"/>
+    <ellipse cx="295" cy="478" rx="12" ry="7" transform="rotate(-8 295 478)"/>
+    <ellipse cx="335" cy="490" rx="13" ry="7" transform="rotate(12 335 490)" fill="#CA8A04"/>
+    <ellipse cx="372" cy="474" rx="12" ry="7" transform="rotate(-22 372 474)" fill="#EAB308"/>
+    <ellipse cx="272" cy="465" rx="10" ry="6" transform="rotate(35 272 465)" fill="#CA8A04"/>
+    <ellipse cx="318" cy="464" rx="11" ry="6" transform="rotate(-30 318 464)"/>
+  </g>
+</svg>

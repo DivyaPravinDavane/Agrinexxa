@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-[#F6FAF7] text-slate-800 antialiased selection:bg-agri-200 selection:text-agri-900;
+  }
+}
+
+.agri-card {
+  @apply bg-white rounded-2xl border border-agri-100/80 shadow-soft;
+}
+
+.agri-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-agri-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-agri-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.agri-btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-agri-200 bg-white px-5 py-2.5 text-sm font-semibold text-agri-800 transition-all hover:bg-agri-50 hover:border-agri-300 active:scale-[0.98];
+}
+
+.agri-input {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-agri-500 focus:outline-none focus:ring-2 focus:ring-agri-500/20 transition;
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF8F1"/>
+      <stop offset="100%" stop-color="#D2E8D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="32" fill="url(#bg4)"/>
+  <ellipse cx="300" cy="495" rx="180" ry="30" fill="#B5D4BD" opacity="0.6"/>
+  <!-- Spray Bottle -->
+  <path d="M225 225 C225 198 248 180 278 180 H322 C352 180 375 198 375 225 V455 C375 475 359 490 340 490 H260 C241 490 225 475 225 455 Z" fill="#1B5E36"/>
+  <rect x="276" y="138" width="48" height="44" rx="6" fill="#0F3D22"/>
+  <path d="M276 138 H350 L368 158 H324 V138 Z" fill="#398B5A"/>
+  <rect x="244" y="245" width="112" height="185" rx="14" fill="#FFFFFF"/>
+  <circle cx="300" cy="292" r="26" fill="#E1EFE6"/>
+  <path d="M300 274 L314 282 V296 C314 304 307 310 300 313 C293 310 286 304 286 296 V282 Z" fill="#247245"/>
+  <text x="300" y="352" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#144D2B">BIO NEEM</text>
+  <text x="300" y="376" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#247245">PESTICIDE</text>
+  <text x="300" y="408" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#398B5A">1500 PPM PURE</text>
+</svg>

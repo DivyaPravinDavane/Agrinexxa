@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF7F0"/>
+      <stop offset="100%" stop-color="#D7EBDD"/>
+    </linearGradient>
+    <linearGradient id="pouch" x1="180" y1="120" x2="420" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7D8BE"/>
+      <stop offset="50%" stop-color="#D7C3A1"/>
+      <stop offset="100%" stop-color="#BFA682"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="100" y1="450" x2="500" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B3F29"/>
+      <stop offset="100%" stop-color="#3B2616"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="32" fill="url(#bg)"/>
+  <ellipse cx="300" cy="490" rx="220" ry="48" fill="url(#soil)"/>
+  <ellipse cx="300" cy="475" rx="180" ry="26" fill="#4A321F" opacity="0.6"/>
+  <!-- Kraft Pouch -->
+  <path d="M195 140 C195 125 208 115 225 115 H375 C392 115 405 125 405 140 L422 445 C424 468 408 482 385 482 H215 C192 482 176 468 178 445 Z" fill="url(#pouch)" stroke="#A78D68" stroke-width="3"/>
+  <line x1="196" y1="158" x2="404" y2="158" stroke="#B69C76" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Label -->
+  <rect x="215" y="195" width="170" height="220" rx="16" fill="#FBFDFB" opacity="0.94"/>
+  <circle cx="300" cy="250" r="32" fill="#E1EFE6"/>
+  <path d="M300 272 V244 M300 250 C288 242 284 230 296 226 C304 224 306 238 300 250 Z M300 254 C312 246 318 236 308 228 C300 226 296 240 300 254 Z" stroke="#1B5E36" stroke-width="3.5" fill="#398B5A" stroke-linecap="round"/>
+  <text x="300" y="320" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#144D2B">ORGANIC</text>
+  <text x="300" y="348" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="700" fill="#247245">FERTILIZER</text>
+  <rect x="242" y="366" width="116" height="24" rx="12" fill="#E1EFE6"/>
+  <text x="300" y="382" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1B5E36">100% BIO-RICH</text>
+  <!-- Fresh Sprouts -->
+  <path d="M160 475 C158 445 140 430 124 432 C132 450 146 462 160 475 Z" fill="#398B5A"/>
+  <path d="M160 475 C168 445 186 435 196 444 C184 456 172 465 160 475 Z" fill="#247245"/>
+  <path d="M446 475 C444 440 462 422 480 426 C472 446 458 462 446 475 Z" fill="#398B5A"/>
+  <path d="M446 475 C436 446 420 436 410 446 C422 458 434 466 446 475 Z" fill="#1B5E36"/>
+</svg>
